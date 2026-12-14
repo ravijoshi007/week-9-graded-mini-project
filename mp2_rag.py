@@ -40,6 +40,7 @@ from qdrant_client.models import Distance, PointStruct, VectorParams
 
 CORPUS_DIR        = Path(__file__).parent / "corpus"
 DATA_DIR          = Path(__file__).parent / "data"
+QDRANT_LOCAL_PATH = Path(__file__).parent / "qdrant_local"
 COLLECTION_NAME   = "mp2_sherlock"
 EMBEDDING_MODEL   = "text-embedding-3-small"
 EMBEDDING_DIM     = 1536
@@ -48,10 +49,18 @@ TARGET_CHUNK_SIZE = 500   # characters
 CHUNK_OVERLAP     = 80    # characters
 
 openai = OpenAI()
-qdrant = QdrantClient(
-    url=os.environ["QDRANT_URL"],
-    api_key=os.environ.get("QDRANT_API_KEY"),
-)
+
+# Qdrant can run against a real server (set QDRANT_URL) or fully locally with
+# no server/account at all: an on-disk embedded store under QDRANT_LOCAL_PATH.
+# Local mode persists across separate CLI invocations (ingest, then ask/validate),
+# unlike QdrantClient(":memory:"), which would forget everything between runs.
+if os.environ.get("QDRANT_URL"):
+    qdrant = QdrantClient(
+        url=os.environ["QDRANT_URL"],
+        api_key=os.environ.get("QDRANT_API_KEY"),
+    )
+else:
+    qdrant = QdrantClient(path=str(QDRANT_LOCAL_PATH))
 
 
 # ─── Step 1: Load the corpus ────────────────────────────────────────────

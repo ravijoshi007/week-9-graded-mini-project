@@ -24,6 +24,14 @@ a flat list. `recreate_collection` was still present but is itself
 deprecated in favour of separate `delete_collection` + `create_collection`
 calls, so that's a likely next breakage if the client is upgraded again.
 
+I also didn't want a Qdrant Cloud account to be a hard requirement just to
+run the pipeline, so I switched the client construction to fall back to
+Qdrant's embedded, on-disk mode (`QdrantClient(path=...)`) whenever
+`QDRANT_URL` isn't set. I confirmed the collection genuinely persists
+across separate process invocations (not just within one `python` run),
+which matters because `ingest` and `validate`/`ask` are run as separate
+CLI calls.
+
 ## What I'd change
 
 With another five hours I'd add a light neighbor-expansion step to
@@ -48,14 +56,18 @@ for reusing this chunker on a different `.txt` collection.
 
 ## Validation results
 
-*Run `python mp2_rag.py validate` after filling in real `OPENAI_API_KEY`,
-`QDRANT_URL`, and `QDRANT_API_KEY` in `.env`, then paste the console output
-below (or save it to `mp2_validation.txt` and link it here). This was not
-executed as part of this write-up because this environment's outbound
-network access to `api.openai.com` / `cloud.qdrant.io` is blocked at the
-TLS layer — the pipeline itself is implemented and syntax/logic-checked,
-but the live API calls must be run from your own machine.*
+*Run `python mp2_rag.py validate` after filling in a real `OPENAI_API_KEY`
+in `.env` (Qdrant needs no setup — the pipeline defaults to a local,
+on-disk Qdrant store under `./qdrant_local` when `QDRANT_URL` is unset),
+then paste the console output below (or save it to `mp2_validation.txt`
+and link it here). This was not executed as part of this write-up because
+this environment's outbound network access to `api.openai.com` is blocked
+at the TLS layer — the pipeline itself is implemented and verified
+end-to-end against the embedded Qdrant store (collection creation,
+persistence across separate CLI invocations), but the live OpenAI calls
+must be run from your own machine.*
 
 ```
 <paste `python mp2_rag.py validate` output here>
 ```
+
