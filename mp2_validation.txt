@@ -1,0 +1,50 @@
+
+  Validating 2 questions from predefined_questions.jsonl…
+
+  ✓ q1_red_headed_league_assistant
+      Q: Who was the assistant working at Jabez Wilson's pawnshop, and what was his real identity?
+      A: The assistant working at Jabez Wilson's pawnshop was Vincent Spaulding. His real identity was later revealed to be John Clay, a notorious criminal. (Source: The Red-Headed League — Holmes Investigates)
+      Cited: 01_red_headed_league.txt
+      Expected: 01_red_headed_league.txt
+      Facts matched: 2/5
+      Latency: 1929ms
+
+  ✓ q2_speckled_band_murder_weapon
+      Q: What killed Julia Stoner at Stoke Moran, and how was the method discovered?
+      A: Julia Stoner was killed by a snake that had been trained by Doctor Roylott to climb the bell-rope through the ventilator and back. The snake bit her as she lay in bed, and because of its tiny puncture and quick action, there was no mark visible to a coroner. The method was discovered when Holmes examined Julia's room (now Helen's) and noted the dummy bell-rope, which led to the ventilator opening into Doctor Roylott's bedroom instead of the outside. Holmes deduced the connection and understood how the snake was able to reach Julia. (Source: The Adventure of the Speckled Band — The Explanation)
+      Cited: 02_speckled_band.txt
+      Expected: 02_speckled_band.txt
+      Facts matched: 4/6
+      Latency: 2813ms
+
+  Source-match: 2/2
+
+  Validating 3 questions from learner_questions.jsonl…
+
+  ✓ q3_blue_carbuncle_gem
+      Q: What gemstone did Peterson's wife find while preparing the Christmas goose, and who did it belong to?
+      A: Peterson's wife found a brilliant blue gemstone known as the Blue Carbuncle, which belonged to the Countess of Morcar. (Source: The Adventure of the Blue Carbuncle — The Carbuncle)
+      Cited: 03_blue_carbuncle.txt
+      Expected: 03_blue_carbuncle.txt
+      Facts matched: 2/3
+      Latency: 2054ms
+
+  ✓ q4_engineers_thumb_offer
+      Q: What payment did Colonel Lysander Stark offer Victor Hatherley for the evening's work, and what condition did he place on the carriage ride to the house?
+      A: Colonel Lysander Stark offered Victor Hatherley fifty guineas for a single evening's work. The condition he placed on the carriage ride to the house was that the windows of the carriage were to be blinded so that Hatherley could not see the route. (Source: The Adventure of the Engineer's Thumb — The Mysterious Engagement)
+      Cited: 04_engineers_thumb.txt
+      Expected: 04_engineers_thumb.txt
+      Facts matched: 3/3
+      Latency: 1884ms
+
+  ✓ q5_scandal_in_bohemia_photo
+      Q: How did Holmes trick Irene Adler into revealing where she hid the photograph, and where was it hidden?
+      A: Holmes tricked Irene Adler into revealing where she hid the photograph by staging a false fire in her house. He engineered a quarrel in the street, which led to chaos that prompted Adler to react. When Watson threw the smoke rocket through the window and shouted "Fire!", Irene dashed to a sliding panel above the bell-pull on the right side of the fireplace to take out the photograph. 
+
+The photograph was hidden in a sliding panel above the bell-pull in her sitting-room (A Scandal in Bohemia — The Execution).
+      Cited: 05_scandal_in_bohemia.txt
+      Expected: 05_scandal_in_bohemia.txt
+      Facts matched: 4/4
+      Latency: 2508ms
+
+  Source-match: 3/3

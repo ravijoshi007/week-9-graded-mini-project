@@ -56,20 +56,6 @@ for reusing this chunker on a different `.txt` collection.
 
 ## Validation results
 
-*Run `python mp2_rag.py validate` (or run the "5. Validate" cell in
-`mp2_rag.ipynb`) after filling in a real `OPENAI_API_KEY` in `.env`
-(Qdrant needs no setup — the pipeline defaults to a local, on-disk Qdrant
-store under `./qdrant_local` when `QDRANT_URL` is unset), then paste the
-console output below (or save it to `mp2_validation.txt` and link it
-here). This was not executed as part of this write-up because this
-environment's outbound network access to `api.openai.com` is blocked at
-the TLS layer — the pipeline itself is implemented and verified
-end-to-end against the embedded Qdrant store (collection creation,
-persistence across separate process/kernel invocations, 73 chunks
-produced from the 5-story corpus), but the live OpenAI calls must be run
-from your own machine, either via the script or the notebook.*
+These are already updated inside mp2_validation.md
 
-```
-<paste `python mp2_rag.py validate` output here>
-```
 
